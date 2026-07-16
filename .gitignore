@@ -35,3 +35,17 @@ dist/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+# --- SECURITY: Environment and Sensitive Files (AI Managed) ---
+*.env
+.env
+.env.*
+stack.env
+stack-*.env
+*.key
+*.pem
+*.pub
+secret*
+!.env.example
+!.env.sample
+!*.env.example
+!*.env.sample
