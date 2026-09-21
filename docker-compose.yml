@@ -6,7 +6,6 @@ services:
     networks:
       - cloudweb-net
       - mesh-net
-      - supabase_default
     environment:
       - TUNNEL_TOKEN=${CF_TUNNEL_TOKEN}
       - TUNNEL_TRANSPORT_PROTOCOL=${CF_PROTOCOL}
@@ -18,7 +17,4 @@ networks:
     external: true
   mesh-net:
     name: mesh-net
-    external: true
-  supabase_default:
-    name: supabase_default
     external: true
