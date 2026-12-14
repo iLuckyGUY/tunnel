@@ -1,0 +1,20 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: Tunnel-CF
+    restart: unless-stopped
+    networks:
+      - cloudweb-net
+      - mesh-net
+    environment:
+      - TUNNEL_TOKEN=${CF_TUNNEL_TOKEN}
+      - TUNNEL_TRANSPORT_PROTOCOL=${CF_PROTOCOL}
+    command: tunnel --no-autoupdate run
+
+networks:
+  cloudweb-net:
+    name: cloudweb-net
+    external: true
+  mesh-net:
+    name: mesh-net
+    external: true
